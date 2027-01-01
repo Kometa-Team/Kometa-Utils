@@ -481,7 +481,9 @@ class KometaLogger:
                 self._info(row[0])
         self._separator()
         if discord:
-            self.discord_request(title, description=description, rows=rows)
+            # discord_request puts the name in front of the title itself
+            suffix = title[len(self.name):] if title.startswith(self.name) else f" {title}"
+            self.discord_request(suffix, description=description, rows=rows)
 
     def error_report(self, warning=False, error=True, critical=True, group_only=False):
         for check, title, e_dict in [
